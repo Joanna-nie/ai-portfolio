@@ -9,13 +9,33 @@
   #box{font-size:2em;margin:.6em;letter-spacing:.2em}
   input{padding:.5em;font-size:1em;width:14em}
   button{padding:.5em 1.2em;font-size:1em;background:#8a5a2b;color:#fff;border:none;border-radius:4px;cursor:pointer}
-  #tip{margin-top:1em;height:1.5em;font-weight:bold}
+  #tip{margin-top:1em;height:1.5em;font-weight:bold; transition: all 0.3s;}
   #score{color:#666}
+  
+  /* 【修改点1：样式段修改】增加错误时的抖动动画 */
+  .shake { animation: shake 0.5s; color: #c62828 !important; }
+  @keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); }
+    30% { transform: translate(3px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(1deg); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(3px, 1px) rotate(-1deg); }
+    80% { transform: translate(-1px, -1px) rotate(1deg); }
+    90% { transform: translate(1px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+  }
 </style>
 </head>
 <body>
 <h1>成语接龙 · 华文小助手</h1>
 <div id="box">愚公移山</div>
+
+<!-- 【修改点2：结构段修改】增加情绪表情显示区域 -->
+<div id="emotion" style="font-size:2.5em; margin: 10px; min-height: 50px;">🤔</div>
+
 <input id="ans" placeholder="接一个成语（首字 = 上一成语尾字）" onkeydown="if(event.key==='Enter')check()">
 <button onclick="check()">提交</button>
 <p id="tip"></p>
@@ -24,29 +44,55 @@
 <script>
 let last = "山";
 let score = 0;
-let used = ["愚公移山"];               // 已用过的成语，防重复
+let used = ["愚公移山"];
+let combo = 0; // 【修改点3：JS逻辑段修改】增加连击变量
+
 function check(){
   const w = document.getElementById("ans").value.trim();
   const tip = document.getElementById("tip");
-  if(!w){ tip.innerText = "请输入一个成语"; return; }
-  if(w.length < 4){ tip.innerText = "成语一般为 4 个字，请检查"; return; }
+  const emotion = document.getElementById("emotion");
+  
+  // 每次点击先清除之前的动画
+  tip.className = "";
+
+  if(!w){ 
+      tip.innerText = "请输入一个成语"; 
+      emotion.innerText = "🤔"; // 情绪：讲解
+      return; 
+  }
+  if(w.length < 4){ 
+      tip.innerText = "成语一般为 4 个字，请检查"; 
+      emotion.innerText = "🤔"; // 情绪：讲解
+      return; 
+  }
   if(used.indexOf(w) >= 0){
     tip.innerText = "这个成语已经用过啦，换一个";
-    tip.style.color = "#c62828";
+    tip.className = "shake"; // 触发抖动
+    emotion.innerText = "😟"; // 情绪：纠错
+    combo = 0;
     return;
   }
+  
   if(w[0] === last){
-    score += 10;
+    combo++;
+    let addScore = 10;
+    // 连击逻辑：连续答对3次，得分翻倍
+    if (combo >= 3) addScore = 20; 
+    
+    score += addScore;
     used.push(w);
-    tip.innerText = "✓ 接对了！";
+    tip.innerText = "✓ 接对了！" + (combo>=3 ? " 连击中！" : "");
     tip.style.color = "#2e7d32";
+    emotion.innerText = "😄"; // 情绪：鼓励
     last = w[w.length - 1];
     document.getElementById("box").innerText = w;
     document.getElementById("score").innerText = "得分：" + score;
     document.getElementById("ans").value = "";
   } else {
     tip.innerText = "✗ 首字应为「" + last + "」";
-    tip.style.color = "#c62828";
+    tip.className = "shake"; // 触发抖动
+    emotion.innerText = "😟"; // 情绪：纠错
+    combo = 0;
   }
 }
 </script>
