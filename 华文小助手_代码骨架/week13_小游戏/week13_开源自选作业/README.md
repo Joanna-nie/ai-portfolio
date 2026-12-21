@@ -7,3 +7,6 @@
 ```bash
 pip install jieba
 python test_jieba.py
+
+## 与 Capstone 的关系
+本改造的 jieba 中文教学分词增强模块，可接入 Capstone 的 RAG 知识库预处理环节，解决通用分词把“把字句”等术语切碎的问题，提升超纲词识别准确率。
