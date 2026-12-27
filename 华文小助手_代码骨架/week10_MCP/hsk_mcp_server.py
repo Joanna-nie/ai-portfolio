@@ -51,7 +51,7 @@ def list_by_level(level: str) -> str:
 @mcp.tool()
 def count_by_level(level: str) -> str:
     """统计某个 HSK 等级有多少个词汇。"""
-    count = sum(1 for row in _rows() if row["HSK 等级"] == str(level).strip())
+    count = sum(1 for row in _rows() if row["HSK等级"] == str(level).strip())
     return f"HSK {level} 级共有 {count} 个词汇"
 
 
