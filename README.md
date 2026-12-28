@@ -6,10 +6,12 @@
 - 主线 Streamlit 页面整合双引擎、RAG 检索与多步规划；作品集另保留工具调用、MCP、低代码智能体、多模态图像与语音、情绪标签小游戏等可独立运行模块。
 
 ## 怎么装
-- 在仓库根目录执行：`pip install -r requirements.txt`
-- 配置 `.env`：`QWEN_API_KEY=你的百炼Key`；如需云端文本点评可配 `DEEPSEEK_API_KEY`（禁止提交 .env）
+- `cd 华文小助手_代码骨架`
+- `python -m pip install -r requirements.txt`
+- 若缺 streamlit：`python -m pip install streamlit python-dotenv`
+- 配置 `.env`：`QWEN_API_KEY=你的百炼Key`；如需云端点评可配 `DEEPSEEK_API_KEY`（禁止提交 .env）
 - 本地模式需：`ollama pull qwen2.5:0.5b`、`ollama pull nomic-embed-text`
-- 准备脱敏素材：`data/pic1.jpg`、`data/student_speech.mp3`
+- 素材路径：`华文小助手_代码骨架/data/pic1.jpg`、`data/student_speech.mp3`
 
 ## 怎么启动
 - `cd 华文小助手_代码骨架/week15_部署`
